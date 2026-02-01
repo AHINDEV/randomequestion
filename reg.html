@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exam Practice Random Selector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #1e3c72, #2a5298);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ff9800;
+      color: black;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    button:hover {
+      background: #ffa726;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: left;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .result h2 {
+      margin-top: 0;
+      color: #ffcc80;
+    }
+
+    .problem {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Tomorrow Exam Practice</h1>
+    <p>Click the button to get 1 random C++ problem and 1 random HTML problem.</p>
+
+    <button onclick="selectRandom()">Select Random Problems</button>
+
+    <div class="result" id="result" style="display: none;">
+      <h2>📘 Your Practice Set</h2>
+      <div class="problem" id="cppProblem"></div>
+      <div class="problem" id="htmlProblem"></div>
+    </div>
+  </div>
+
+  <script>
+    const cppProblems = [
+      "Checking whether a number is +ve, -ve, or zero",
+      "Enter the digits and display corresponding digit (in words)",
+      "Find the sum of digits of a number",
+      "Check whether a number is palindrome or not",
+      "Find the length of a string",
+      "Print multiplication table of a number",
+      "Create array of students' height and display the largest value",
+      "Create structure of student and display details",
+      "Find the sum of a sequence",
+      "Display a pattern"
+    ];
+
+    const htmlProblems = [
+      "Create a webpage for Kerala tourism",
+      "Create a webpage for wildlife sanctuaries",
+      "Create a webpage for a school and link to another webpage",
+      "Create a webpage containing a table",
+      "Create a webpage for client login"
+    ];
+
+    function selectRandom() {
+      const randomCpp = cppProblems[Math.floor(Math.random() * cppProblems.length)];
+      const randomHtml = htmlProblems[Math.floor(Math.random() * htmlProblems.length)];
+
+      document.getElementById("cppProblem").textContent = "🔹 C++ Problem: " + randomCpp;
+      document.getElementById("htmlProblem").textContent = "🔹 HTML Problem: " + randomHtml;
+
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>
